@@ -1,0 +1,12 @@
+services:
+  tracker-listener:
+    build: .
+    container_name: concox-listener
+    restart: unless-stopped          # survives reboots & crashes
+    ports:
+      - "5023:5023"                  # raw TCP for the tracker
+    volumes:
+      - tracker-data:/data           # SQLite survives container rebuilds
+
+volumes:
+  tracker-data:
